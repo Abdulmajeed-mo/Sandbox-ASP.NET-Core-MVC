@@ -1,0 +1,31 @@
+﻿@* يجب أن يطابق نوع البيانات المرسلة *@
+@model List<Sandbox.Models.User>
+<h1>Information of the Users</h1>
+
+
+<form class="d-flex justify-content-center my-4">
+    <input name="id" />
+    <button type="submit" class="btn btn-success btn-sm px-4 py-2">Search for id</button>
+</form>
+<table class="table align-content-center text-center">
+    <thead class=" bg-success text-white">
+        <tr class="p-3 m-auto  ">
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr class="p-3">
+                <td>@user.Id</td>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td>@user.PhoneNumber</td>
+            </tr>
+        }
+    </tbody>
+</table>
